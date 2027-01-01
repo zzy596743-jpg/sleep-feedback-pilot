@@ -201,9 +201,10 @@ const steps = [
   [8,[35,36]], [9,[37,38,39]]
 ];
 const reportStep = 6;
+const feelingsStep = reportStep + 1;
 const readingSeconds = 15;
 let timer;
-let state = { step: 0, answers: {} };
+let state = { step: 0, answers: {}, formVersion: 2 };
 let storageAvailable = true;
 try {
   if (!preview) state = JSON.parse(sessionStorage.getItem(storageKey)) || state;
@@ -365,6 +366,13 @@ function render(focus = false) {
     showReport();
     return;
   }
+  if (state.step === feelingsStep && state.formVersion === 2) {
+    panel.append(node('img', undefined, {
+      class: 'report',
+      alt: '您刚才阅读的过去 7 天睡眠报告',
+      src: './' + state.report + '.png'
+    }));
+  }
   const form = node('form');
   for (const n of numbers) {
     if (n === 11) form.append(node('p', study.sleepScale, { class: 'note' }));
@@ -396,7 +404,8 @@ function render(focus = false) {
       if (state.step === reportStep - 1) await assign();
       if (finalStep) {
         if (!preview) {
-          const result = await rpc('sleep_pilot_submit', { p_token: state.token, p_answers: state.answers });
+          const submitFunction = state.formVersion === 2 ? 'sleep_pilot_submit_v2' : 'sleep_pilot_submit';
+          const result = await rpc(submitFunction, { p_token: state.token, p_answers: state.answers });
           if (result.saved !== true) throw new Error('No confirmation');
         }
         saveResult('complete');
