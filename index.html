@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f1f4f8">
+<meta name="referrer" content="no-referrer">
+<title>睡眠监测反馈与用户体验调查</title>
+<style>
+:root{color-scheme:light;--ink:#182735;--muted:#455a6e;--accent:#245779;--line:#d5e0e9;--paper:#fff;font:17px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#f1f4f8;color:var(--ink)}main{max-width:760px;margin:auto;padding:36px 20px 64px}
+header{margin-bottom:22px}h1{font-size:clamp(25px,5.6vw,37px);line-height:1.3;margin:0 0 18px;letter-spacing:-.025em}
+h2{font-size:24px;line-height:1.3;margin:0 0 14px}p{margin:.55em 0 .9em}progress{width:100%;height:7px;display:block;appearance:none;border:0;border-radius:6px;overflow:hidden;background:#dae4ec;accent-color:var(--accent)}
+progress::-webkit-progress-bar{background:#dae4ec}progress::-webkit-progress-value{background:var(--accent)}progress::-moz-progress-bar{background:var(--accent)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,4vw,32px);box-shadow:0 12px 28px #1827350b}
+p.note,.hint{color:var(--muted)}fieldset{border:0;margin:22px 0 0;padding:0;min-width:0}legend{font-weight:650;padding:0;margin-bottom:10px}.number{color:var(--accent);margin-right:.35em}
+.choices{display:grid;gap:8px}.scale{grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:4px}.choice{display:flex;gap:.55em;align-items:center;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:7px 11px;cursor:pointer}
+.choice:has(input:checked){border-color:var(--accent);background:#eaf4fb}.scale .choice{display:grid;justify-items:center;gap:2px;padding:5px 1px}.choice input{margin:0;accent-color:var(--accent);width:16px;height:16px}.choice:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.anchors{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.79rem;margin-top:4px}input[type=number],textarea{width:100%;font:inherit;color:inherit;border:1px solid #8196a9;border-radius:8px;padding:10px 12px}input[type=number]{max-width:230px}textarea{resize:vertical}
+button{font:inherit;font-weight:650;color:#fff;background:var(--accent);border:0;border-radius:9px;min-height:47px;padding:9px 22px;cursor:pointer}button:disabled{background:#e1e9ef;color:#405971;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;align-items:center}.error{color:#a22624;margin:12px 0 0}.preview{background:#e5eef6;padding:7px 10px;border-radius:6px;font-size:.88rem;color:#27475f}.report{display:block;max-width:100%;width:380px;height:auto;margin:20px auto}.report[hidden],.error:empty{display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:440px){main{padding:23px 13px 45px}h2{font-size:22px}.actions button{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>睡眠监测反馈与用户体验调查</h1><progress id="progress" max="12" value="0" aria-label="答题进度"></progress></header>
+<p id="preview" class="preview" hidden>本地试填。答卷不会保存。</p>
+<section id="panel" class="panel" aria-labelledby="heading">
+<h2 id="heading">问卷暂不可填写</h2><p>请通过研究团队提供的链接访问问卷。</p>
+</section>
+<noscript><p>请启用 JavaScript 后重新打开问卷。</p></noscript>
+</main>
+<script type="application/json" id="study">
+{
+  "title": "睡眠监测反馈与用户体验调查",
+  "questions": {
+    "1": "您是否自愿参与本研究？",
+    "2": "您的年龄是？",
+    "3": "您是否曾使用过睡眠监测产品（如智能手表、智能手环或手机应用），并查看过睡眠监测报告？",
+    "4": "您的性别是？",
+    "5": "过去一个月，您查看睡眠监测数据的频率是？",
+    "6": "没有什么比身体健康更重要。",
+    "7": "对于幸福的生活而言，身体健康并没有那么重要。",
+    "8": "我认为健康是拥有其他一切的基础。",
+    "9": "对我来说，有很多事情比自己的健康更重要。",
+    "10": "总体而言，您的睡眠质量如何？",
+    "11": "睡过之后，我感觉恢复了精神。",
+    "12": "我觉得自己的睡眠存在问题。",
+    "13": "我很难入睡。",
+    "14": "我睡得不安稳。",
+    "15": "为了让自己睡着，我费了不少劲。",
+    "16": "我担心自己睡不着。",
+    "17": "我对自己的睡眠感到满意。",
+    "18": "查看睡眠反馈时，我丝毫没有感到不安。",
+    "19": "查看睡眠反馈时，我感到精神十分紧绷。",
+    "20": "查看睡眠反馈时，我感到心情非常放松。",
+    "21": "查看睡眠反馈时，我感到焦虑。",
+    "22": "查看睡眠反馈时，我感到心里有压力。",
+    "23": "比起知道更多，我更希望不了解有关自己睡眠状况的详细信息。",
+    "24": "我会主动避免获取更多有关自己的睡眠状况的信息。",
+    "25": "对于自己的睡眠状况，有时候少知道一点反而更好。",
+    "26": "我想进一步了解自己的睡眠状况。",
+    "27": "看完本次睡眠反馈后，有些睡眠细节我并不想知道。",
+    "28": "对我而言，进一步了解自己的睡眠状况很重要。",
+    "29": "我打算避免在临睡前饮用咖啡、能量饮料等含咖啡因的饮品。",
+    "30": "我打算保持规律的运动习惯。",
+    "31": "我打算尽量减少睡眠环境中的噪音和其他干扰。",
+    "32": "我打算保持规律的入睡和起床时间。",
+    "33": "我打算避免在白天进行时间过长的小睡。",
+    "34": "我打算减少睡前或躺在床上使用手机等电子设备的时间。",
+    "35": "刚才查看的睡眠报告中，是否显示了一个数字形式的睡眠总评分？",
+    "36": "您认为刚才的报告对睡眠状况的总体评价如何？",
+    "37": "我认为刚才展示的睡眠报告与真实睡眠监测产品提供的报告相似。",
+    "38": "我能够将刚才展示的睡眠报告代入自己的睡眠情境。",
+    "39": "您认为本问卷是否存在难以理解、重复或表述不清的问题？如有，请指出。（选填）"
+  },
+  "options": {
+    "1": [
+      "是",
+      "否"
+    ],
+    "3": [
+      "是",
+      "否"
+    ],
+    "4": [
+      "男",
+      "女"
+    ],
+    "5": [
+      "从未",
+      "过去一月查看过但平均每周不到1次",
+      "每周1–2次",
+      "每周3–5次",
+      "每周6–7次"
+    ],
+    "10": [
+      "非常差",
+      "较差",
+      "一般",
+      "较好",
+      "非常好"
+    ],
+    "35": [
+      "是",
+      "否",
+      "不确定"
+    ]
+  },
+  "blocks": [
+    {
+      "title": "知情同意",
+      "text": [
+        "您好！本研究旨在了解用户对数字化睡眠监测反馈的感受与使用体验，预计耗时约8–10分钟。",
+        "本研究将邀请您阅读一份睡眠报告，并根据您在该情境下的真实感受回答相关问题。问卷答案无对错之分，所收集的数据仅用于学术研究，您可随时停止作答。"
+      ]
+    },
+    {
+      "title": "基本信息",
+      "text": []
+    },
+    {
+      "title": "健康重视程度",
+      "text": [
+        "请根据您平时的真实想法，选择您对以下描述的同意程度。",
+        "1 = 非常不同意；2 = 不同意；3 = 比较不同意；4 = 中立；5 = 比较同意；6 = 同意；7 = 非常同意。"
+      ]
+    },
+    {
+      "title": "近期睡眠情况",
+      "text": [
+        "请根据您过去7天的实际睡眠情况回答以下问题。"
+      ]
+    },
+    {
+      "title": "睡眠报告阅读",
+      "text": [
+        "请想象您最近一直在使用一款睡眠监测产品。今天，您打开该产品，查看了它为您生成的过去7天睡眠报告。",
+        "请认真阅读报告，并想象其中的数据反映的是您自己的睡眠状况。请根据自己在这一情境下的真实感受回答接下来的问题。"
+      ]
+    },
+    {
+      "title": "阅读报告时的感受",
+      "text": [
+        "请根据您刚才查看睡眠报告时的感受，选择您对以下描述的同意程度。",
+        "1 = 非常不同意；2 = 不同意；3 = 比较不同意；4 = 中立；5 = 比较同意；6 = 同意；7 = 非常同意。"
+      ]
+    },
+    {
+      "title": "对后续睡眠信息的想法",
+      "text": [
+        "请继续想象刚才的报告反映了自己的睡眠状况，判断您对下列描述的同意程度（同上7点评分）。"
+      ]
+    },
+    {
+      "title": "未来7天的行为意愿",
+      "text": [
+        "请结合刚才的睡眠报告，判断您对未来7天采取以下行为的意愿（同上7点评分）。"
+      ]
+    },
+    {
+      "title": "报告回顾",
+      "text": []
+    },
+    {
+      "title": "问卷体验反馈",
+      "text": [
+        "请根据您参与本次调查的体验，对以下两项描述进行评分。",
+        "1 = 非常不同意；2 = 不同意；3 = 比较不同意；4 = 中立；5 = 比较同意；6 = 同意；7 = 非常同意。"
+      ]
+    },
+    {
+      "title": "实验事后说明",
+      "text": [
+        "感谢您的参与！本研究旨在探索不同睡眠评分呈现方式和反馈效价如何影响用户的心理反应与行为意愿。",
+        "您所看到的睡眠报告为随机分配的模拟材料，不代表您的真实睡眠状况，也不构成任何医学判断。"
+      ]
+    }
+  ],
+  "ageCaption": "周岁（请填写整数）",
+  "sleepScale": "以下描述请按程度选择：1 = 完全没有；2 = 有一点；3 = 有些；4 = 相当程度；5 = 非常。",
+  "valenceScale": "1 = 非常负面；2 = 负面；3 = 比较负面；4 = 中性；5 = 比较正面；6 = 正面；7 = 非常正面。"
+}
+</script>
+<script>
+'use strict';
+
+// 正式发布前填写同一 Supabase 项目的 URL 和 sb_publishable_ 公钥。
+const backend = { url: 'https://ztmoycgozwmuqujrbgfl.supabase.co', key: 'sb_publishable_HNrLPIH2wa3dCy0q0CVuGA_8X8L7ert' };
+const study = JSON.parse(document.querySelector('#study').textContent);
+const panel = document.querySelector('#panel');
+const progress = document.querySelector('#progress');
+const localhost = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+const preview = location.protocol === 'file:' || localhost && new URLSearchParams(location.search).has('preview');
+const storageKey = 'sleep-pilot-v1:' + location.pathname + ':' + (preview ? 'preview' : backend.url);
+const reportNames = ['river', 'grove', 'shore', 'cloud'];
+const steps = [
+  [0,[1]], [1,[2]], [1,[3]], [1,[4,5]], [2,[6,7,8,9]], [3,[10,11,12,13,14,15,16,17]],
+  [4,[]], [5,[18,19,20,21,22]], [6,[23,24,25,26,27,28]], [7,[29,30,31,32,33,34]],
+  [8,[35,36]], [9,[37,38,39]]
+];
+const reportStep = 6;
+const readingSeconds = 15;
+let timer;
+let state = { step: 0, answers: {} };
+let storageAvailable = true;
+try {
+  if (!preview) state = JSON.parse(sessionStorage.getItem(storageKey)) || state;
+  sessionStorage.setItem(storageKey, JSON.stringify(state));
+} catch {
+  storageAvailable = false;
+}
+
+function persist() {
+  if (!preview) sessionStorage.setItem(storageKey, JSON.stringify(state));
+}
+function node(tag, text, attrs = {}) {
+  const element = document.createElement(tag);
+  if (text !== undefined) element.textContent = text;
+  for (const [name, value] of Object.entries(attrs)) element.setAttribute(name, value);
+  return element;
+}
+function section(title, paragraphs, focus) {
+  clearInterval(timer);
+  const heading = node('h2', title, { id: 'heading', tabindex: '-1' });
+  panel.replaceChildren(heading, ...paragraphs.map(text => node('p', text)));
+  if (focus) {
+    window.scrollTo(0, 0);
+    heading.focus({ preventScroll: true });
+  }
+}
+function finish() {
+  const complete = state.result === 'complete';
+  const [title, paragraphs] = complete
+    ? [study.blocks[10].title, study.blocks[10].text]
+    : ['问卷已结束', ['感谢您的关注。']];
+  progress.value = steps.length;
+  section(title, paragraphs, true);
+}
+function saveResult(result) {
+  state = { result };
+  persist();
+  finish();
+}
+function question(n) {
+  const field = node('fieldset');
+  const legend = node('legend');
+  legend.append(node('span', n + '.', { class: 'number' }), document.createTextNode(study.questions[n]));
+  field.append(legend);
+  if (n === 2 || n === 39) {
+    const input = n === 2
+      ? node('input', undefined, { name: n, type: 'number', inputmode: 'numeric', step: '1', min: '0',
+        required: '', 'aria-label': study.questions[n], 'aria-describedby': 'age-hint' })
+      : node('textarea', undefined, { name: n, rows: '4', 'aria-label': study.questions[n] });
+    input.value = state.answers[n] ?? '';
+    if (n === 2) field.append(node('p', study.ageCaption, { class: 'hint', id: 'age-hint' }));
+    field.append(input);
+    return field;
+  }
+  const isScale = !study.options[n];
+  const five = n >= 11 && n <= 17;
+  const [first, last] = five ? ['完全没有','非常']
+    : n === 36 ? ['非常负面','非常正面'] : ['非常不同意','非常同意'];
+  const choices = study.options[n] || Array.from({ length: five ? 5 : 7 }, (_, i) => i + 1);
+  const grid = node('div', undefined, { class: isScale ? 'choices scale' : 'choices' });
+  if (isScale) grid.style.setProperty('--count', choices.length);
+  for (const value of choices) {
+    const label = node('label', undefined, { class: 'choice' });
+    const input = node('input', undefined, { name: n, type: 'radio', value, required: '' });
+    input.checked = state.answers[n] === value;
+    label.append(input, node('span', value));
+    grid.append(label);
+  }
+  field.append(grid);
+  if (isScale) {
+    const anchors = node('div', undefined, { class: 'anchors' });
+    anchors.append(node('span', first), node('span', last));
+    field.append(anchors);
+  }
+  return field;
+}
+async function rpc(name, parameters) {
+  const response = await fetch(new URL('/rest/v1/rpc/' + name, backend.url), {
+    method: 'POST',
+    headers: { apikey: backend.key, 'Content-Type': 'application/json' },
+    body: JSON.stringify(parameters),
+    signal: AbortSignal.timeout(15000)
+  });
+  if (!response.ok) throw new Error('Request failed');
+  return response.json();
+}
+async function assign() {
+  if (state.report) return;
+  if (preview) {
+    const requested = Number(new URLSearchParams(location.search).get('report'));
+    state.report = reportNames[requested - 1] || reportNames[Math.floor(Math.random() * 4)];
+    return;
+  }
+  state.token ??= crypto.randomUUID();
+  persist();
+  const allocation = await rpc('sleep_pilot_assign', { p_token: state.token, p_baseline: state.answers });
+  if (!reportNames.includes(allocation.report)) throw new Error('Invalid report');
+  state.report = allocation.report;
+}
+function showReport() {
+  const photo = node('img', undefined, { class: 'report', alt: '过去 7 天睡眠报告', hidden: '' });
+  const status = node('p', '正在加载睡眠报告。', { class: 'hint', role: 'status' });
+  const button = node('button', '继续', { disabled: '', type: 'button' });
+  const retry = node('button', '重新加载报告', { hidden: '', type: 'button' });
+  const actions = node('div', undefined, { class: 'actions' });
+  actions.append(button, retry);
+  panel.append(photo, status, actions);
+  let reading = 0;
+  let sampleTime = 0;
+  // The timer counts time with the report loaded and the page in the foreground.
+  function tick() {
+    const now = performance.now();
+    if (!document.hidden) reading += Math.min(now - sampleTime, 350);
+    sampleTime = now;
+    const remaining = Math.max(0, Math.ceil(readingSeconds - reading / 1000));
+    const message = remaining ? '请阅读报告，' + remaining + ' 秒后可以继续。' : '阅读时间已满足，可以继续。';
+    if (status.textContent !== message) status.textContent = message;
+    if (remaining === 0) {
+      clearInterval(timer);
+      button.disabled = false;
+    }
+  }
+  photo.onload = () => {
+    photo.hidden = false;
+    sampleTime = performance.now();
+    status.textContent = '请阅读报告，15 秒后可以继续。';
+    timer = setInterval(tick, 100);
+  };
+  photo.onerror = () => {
+    status.textContent = '报告加载失败，请重试。';
+    retry.hidden = false;
+  };
+  function load() {
+    retry.hidden = true;
+    status.textContent = '正在加载睡眠报告。';
+    photo.src = './' + state.report + '.png';
+  }
+  retry.addEventListener('click', load);
+  button.addEventListener('click', () => {
+    if (!button.disabled) advance();
+  });
+  load();
+}
+function advance() {
+  state.step += 1;
+  persist();
+  render(true);
+}
+function render(focus = false) {
+  if (state.result) {
+    finish();
+    return;
+  }
+  const [blockIndex, numbers] = steps[state.step];
+  const { title, text } = study.blocks[blockIndex];
+  progress.value = state.step;
+  section(title, text, focus);
+  if (state.step === reportStep) {
+    showReport();
+    return;
+  }
+  const form = node('form');
+  for (const n of numbers) {
+    if (n === 11) form.append(node('p', study.sleepScale, { class: 'note' }));
+    if (n === 36) form.append(node('p', study.valenceScale, { class: 'note' }));
+    form.append(question(n));
+  }
+  const error = node('p', '', { class: 'error', role: 'alert' });
+  const actions = node('div', undefined, { class: 'actions' });
+  const finalStep = state.step === steps.length - 1;
+  const button = node('button', finalStep ? '提交问卷' : '继续', { type: 'submit' });
+  actions.append(button);
+  form.append(actions, error);
+  panel.append(form);
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const data = new FormData(form);
+    for (const n of numbers) {
+      const raw = data.get(String(n));
+      state.answers[n] = n === 39 ? (raw.trim() ? raw : null) : study.options[n] ? raw : Number(raw);
+    }
+    if (state.answers[1] === '否' || state.answers[2] < 18 || state.answers[3] === '否') {
+      saveResult('excluded');
+      return;
+    }
+    button.disabled = true;
+    error.textContent = '';
+    try {
+      persist();
+      if (state.step === reportStep - 1) await assign();
+      if (finalStep) {
+        if (!preview) {
+          const result = await rpc('sleep_pilot_submit', { p_token: state.token, p_answers: state.answers });
+          if (result.saved !== true) throw new Error('No confirmation');
+        }
+        saveResult('complete');
+      } else {
+        advance();
+      }
+    } catch {
+      button.disabled = false;
+      error.textContent = finalStep ? '答卷暂未确认保存，请检查网络后再次提交。'
+        : '暂时无法继续，请检查网络后重试。';
+    }
+  });
+}
+if (preview || storageAvailable && /^https:\/\//.test(backend.url) && backend.key.startsWith('sb_publishable_')) {
+  document.querySelector('#preview').hidden = !preview;
+  render();
+}
+</script>
+</body>
+</html>
